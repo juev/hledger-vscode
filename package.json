@@ -849,6 +849,11 @@
     "decimal.js": "^10.6.0",
     "string-width": "^9.0.0",
     "undici": "^8.14.0",
-    "vscode-languageclient": "^11.0.0"
+    "vscode-languageclient": "^12.0.0"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
