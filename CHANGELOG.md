@@ -1,5 +1,14 @@
 # Change Log
 
+## [0.5.65] - 2026-12-02
+
+### Added
+- feat(lsp): defer diagnostics while editing a line (#379)
+
+### Fixed
+- fix(lsp): update unversioned managed binaries (#380)
+
+
 ## [0.5.64] - 2026-12-02
 
 ### Changed
