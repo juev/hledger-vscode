@@ -332,7 +332,9 @@ Update the extension. It now starts the configured executable on activation. If 
 
 An earlier failed update could replace `version.txt` while leaving the old executable in place. This caused "Already up to date" to appear even when the server lacked newer features, such as inferred amount hints.
 
-Update the extension, then run **HLedger: Install/Update Language Server** again. Update checks now read the auto-downloaded executable's `--version` output, and the installer records the new version only after replacing the binary. A custom executable configured through `hledger.lsp.path` must still be updated separately.
+A development build that answers `--version` without a release number caused the same message. The manager now treats an unreadable version from the auto-downloaded binary as a reason to install the latest release.
+
+Update the extension, then run **HLedger: Install/Update Language Server** again. Update checks read the auto-downloaded executable's `--version` output, and the installer records the new version only after replacing the binary. A custom executable configured through `hledger.lsp.path` must still be updated separately.
 
 ### GitHub Rate Limit Errors
 
