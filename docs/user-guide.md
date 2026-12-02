@@ -623,6 +623,20 @@ For cryptocurrencies with 8+ decimal places, increase tolerance to avoid false p
 }
 ```
 
+#### Defer errors while editing
+
+When an edit would temporarily leave a posting or transaction incomplete, you can hide the resulting errors until you finish the edit:
+
+```json
+{
+  "hledger.diagnostics.deferWhileEditing": true
+}
+```
+
+The Language Server hides errors on the line being edited and balance errors that depend on that transaction. Errors on other lines remain visible. They return when you move the cursor to another line, leave the editor, or save the file. Multi-line changes and edits outside the active editor are not deferred.
+
+This setting is off by default and requires hledger-lsp 0.3.5 or newer. On older servers the setting has no effect.
+
 ### Validated Amount Patterns
 
 The extension recognizes all valid hledger amount formats:
@@ -1013,6 +1027,7 @@ Control which Language Server features are enabled:
 | `hledger.diagnostics.undeclaredAccounts` | boolean | `true` | Report undeclared accounts |
 | `hledger.diagnostics.undeclaredCommodities` | boolean | `true` | Report undeclared commodities |
 | `hledger.diagnostics.unbalancedTransactions` | boolean | `true` | Report unbalanced transactions |
+| `hledger.diagnostics.deferWhileEditing` | boolean | `false` | Hide errors on the line being edited until the cursor leaves it or the file is saved (requires hledger-lsp 0.3.5+) |
 
 ### LSP Formatting Settings
 
@@ -1112,6 +1127,7 @@ Inferred amount hints are off by default. A hint takes up room in the rendered l
 | `hledger.diagnostics.enabled` | boolean | `true` | Enable validation diagnostics |
 | `hledger.diagnostics.checkBalance` | boolean | `true` | Check that transactions balance correctly |
 | `hledger.diagnostics.balanceTolerance` | number | `1e-10` | Tolerance for balance validation. Useful for high-precision accounting with cryptocurrencies |
+| `hledger.diagnostics.deferWhileEditing` | boolean | `false` | Hide errors on the line being edited until the cursor leaves it or the file is saved |
 
 ### Formatting Settings
 
@@ -1196,6 +1212,7 @@ The `amountAlignmentTarget` setting applies to postings that carry cost notation
 | `hledger.diagnostics.undeclaredAccounts` | boolean | `true` | Report undeclared accounts |
 | `hledger.diagnostics.undeclaredCommodities` | boolean | `true` | Report undeclared commodities |
 | `hledger.diagnostics.unbalancedTransactions` | boolean | `true` | Report unbalanced transactions |
+| `hledger.diagnostics.deferWhileEditing` | boolean | `false` | Hide errors on the line being edited until the cursor leaves it or the file is saved (requires hledger-lsp 0.3.5+) |
 
 ### LSP Formatting Settings
 

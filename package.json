@@ -359,6 +359,11 @@
           "default": true,
           "description": "Report unbalanced transactions as errors"
         },
+        "hledger.diagnostics.deferWhileEditing": {
+          "type": "boolean",
+          "default": false,
+          "description": "Hide errors on the line being edited and related transaction balance errors until the cursor leaves the line or the file is saved. Requires hledger-lsp 0.3.5 or newer (experimental)."
+        },
         "hledger.formatting.indentSize": {
           "type": "number",
           "default": 4,

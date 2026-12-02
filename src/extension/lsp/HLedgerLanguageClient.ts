@@ -8,6 +8,7 @@ import {
 } from "vscode-languageclient/node";
 import { mapVSCodeSettingsToLSP, VSCodeSettings } from "./settingsMapper";
 import { AccountCompletionController } from "../completion/AccountCompletionController";
+import { EditingDiagnosticsController } from "./EditingDiagnosticsController";
 
 export enum LanguageClientState {
   Stopped = "stopped",
@@ -175,6 +176,7 @@ export class HLedgerLanguageClient implements vscode.Disposable {
   private readonly config: ServerOptionsConfig;
   private client: LanguageClient | null = null;
   private accountCompletion: AccountCompletionController | null = null;
+  private editingDiagnostics: EditingDiagnosticsController | null = null;
   private state: LanguageClientState = LanguageClientState.Stopped;
   private stateSubscription: vscode.Disposable | null = null;
   /**
@@ -208,7 +210,11 @@ export class HLedgerLanguageClient implements vscode.Disposable {
 
     const clientOptions = createClientOptions();
     this.accountCompletion = new AccountCompletionController(() => this.client);
-    clientOptions.middleware = this.accountCompletion.middleware;
+    this.editingDiagnostics = new EditingDiagnosticsController(() => this.client);
+    clientOptions.middleware = {
+      ...this.accountCompletion.middleware,
+      ...this.editingDiagnostics.middleware,
+    };
 
     const serverOptions: ServerOptions = createServerOptions(
       this.binaryPath,
@@ -229,7 +235,7 @@ export class HLedgerLanguageClient implements vscode.Disposable {
     this.stateSubscription = startedClient.onDidChangeState((event: { newState: State }) => {
       if (event.newState === State.Stopped && this.state === LanguageClientState.Running) {
         this.state = LanguageClientState.Stopped;
-        this.disposeAccountCompletion();
+        this.disposeControllers();
         if (this.client === startedClient) {
           this.client = null;
         }
@@ -243,7 +249,7 @@ export class HLedgerLanguageClient implements vscode.Disposable {
         this.state = LanguageClientState.Running;
       })
       .catch((error: unknown) => {
-        this.disposeAccountCompletion();
+        this.disposeControllers();
         this.disposeStateSubscription();
         this.client = null;
         this.state = LanguageClientState.Stopped;
@@ -268,7 +274,7 @@ export class HLedgerLanguageClient implements vscode.Disposable {
       // The start failed on its own; it has already cleaned up.
     }
 
-    this.disposeAccountCompletion();
+    this.disposeControllers();
 
     this.disposeStateSubscription();
 
@@ -297,9 +303,11 @@ export class HLedgerLanguageClient implements vscode.Disposable {
     this.stateSubscription = null;
   }
 
-  private disposeAccountCompletion(): void {
+  private disposeControllers(): void {
     this.accountCompletion?.dispose();
     this.accountCompletion = null;
+    this.editingDiagnostics?.dispose();
+    this.editingDiagnostics = null;
   }
 
   async restart(): Promise<void> {
@@ -367,8 +375,7 @@ export class HLedgerLanguageClient implements vscode.Disposable {
    */
   dispose(): void {
     this.disposeStateSubscription();
-    this.accountCompletion?.dispose();
-    this.accountCompletion = null;
+    this.disposeControllers();
     if (this.client !== null) {
       const clientToStop = this.client;
       this.client = null;
