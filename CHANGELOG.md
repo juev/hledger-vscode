@@ -1,5 +1,21 @@
 # Change Log
 
+## [0.5.64] - 2026-12-02
+
+### Changed
+- chore(deps-dev): update TypeScript ESLint to 8.74.0 (#376)
+
+### Fixed
+- fix(deps): resolve minimatch security alerts (#378)
+
+### Other
+- chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#377)
+- chore(deps-dev): bump vscode-languageserver-protocol (#375)
+- chore(deps): bump undici from 8.13.1 to 8.14.0 (#373)
+- chore(deps-dev): bump vitest from 5.1.1 to 5.1.2 (#372)
+- chore(deps-dev): bump glob from 14.0.4 to 14.0.7 (#371)
+
+
 ## [0.5.63] - 2026-11-25
 
 ### Other
