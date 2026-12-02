@@ -635,6 +635,8 @@ When an edit would temporarily leave a posting or transaction incomplete, you ca
 
 The Language Server hides errors on the line being edited and balance errors that depend on that transaction. Errors on other lines remain visible. They return when you move the cursor to another line, leave the editor, or save the file. Multi-line changes and edits outside the active editor are not deferred.
 
+Opening a file or moving onto a line does not hide its existing diagnostics. Suppression starts with an edit on that line.
+
 This setting is off by default and requires hledger-lsp 0.3.5 or newer. On older servers the setting has no effect.
 
 ### Validated Amount Patterns
