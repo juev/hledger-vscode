@@ -198,10 +198,11 @@ export class LSPManager implements vscode.Disposable {
     const latestRelease = await this.binaryManager.getLatestRelease();
 
     return {
-      // An unreadable version is not an update: the caller checks installation
-      // separately, and forcing a download here would replace a working custom
-      // binary with the managed one.
-      hasUpdate: currentVersion !== null && currentVersion !== latestRelease.version,
+      // An unreadable managed binary still needs replacing. A custom path is
+      // left alone: updating would download the managed binary, not that file.
+      hasUpdate: hasCustomLSPPath()
+        ? currentVersion !== null && currentVersion !== latestRelease.version
+        : currentVersion !== latestRelease.version,
       currentVersion,
       latestVersion: latestRelease.version,
     };

@@ -170,6 +170,37 @@ describe("LSPManager", () => {
   });
 
   describe("checkForUpdates", () => {
+    it("offers an update when the installed binary has no readable version", async () => {
+      vi.spyOn(BinaryManager.prototype, "getInstalledVersion").mockResolvedValue(null);
+      vi.spyOn(BinaryManager.prototype, "getLatestRelease").mockResolvedValue({
+        version: "v0.3.5",
+        assets: [],
+      });
+      const manager = new LSPManager(mockContext);
+
+      expect(await manager.checkForUpdates()).toEqual({
+        hasUpdate: true,
+        currentVersion: null,
+        latestVersion: "v0.3.5",
+      });
+    });
+
+    it("does not offer an update for an unreadable custom binary", async () => {
+      useCustomPath(path.join(customDir, "unreadable-hledger-lsp"));
+      vi.spyOn(BinaryManager.prototype, "getVersionOfBinary").mockResolvedValue(null);
+      vi.spyOn(BinaryManager.prototype, "getLatestRelease").mockResolvedValue({
+        version: "v0.3.5",
+        assets: [],
+      });
+      const manager = new LSPManager(mockContext);
+
+      expect(await manager.checkForUpdates()).toEqual({
+        hasUpdate: false,
+        currentVersion: null,
+        latestVersion: "v0.3.5",
+      });
+    });
+
     it("offers an update when the binary is older than its recorded version", async () => {
       fs.writeFileSync(path.join(tempDir, "version.txt"), "v0.2.56");
       vi.spyOn(BinaryManager.prototype, "getInstalledVersion").mockResolvedValue("v0.2.49");
