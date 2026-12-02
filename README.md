@@ -245,6 +245,7 @@ Import bank statements and transaction data from CSV/TSV files.
 
   // Validation diagnostics
   "hledger.diagnostics.enabled": true,  // Disable to turn off validation warnings
+  "hledger.diagnostics.deferWhileEditing": false,  // Hide errors on the line being edited (hledger-lsp 0.3.5+)
 
   // Formatting
   "hledger.formatting.amountAlignmentColumn": 0,  // Mode-specific target column (0 = auto, preserves hand-formatted layout)

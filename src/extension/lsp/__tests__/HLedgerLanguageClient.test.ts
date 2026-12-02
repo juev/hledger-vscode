@@ -2,7 +2,7 @@ import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
 import * as vscode from "vscode";
-import { LanguageClient } from "vscode-languageclient/node";
+import { LanguageClient, type LanguageClientOptions } from "vscode-languageclient/node";
 import {
   HLedgerLanguageClient,
   LanguageClientState,
@@ -268,6 +268,23 @@ describe("HLedgerLanguageClient", () => {
       await client.start();
 
       expect(client.getClient()).not.toBeNull();
+
+      client.dispose();
+    });
+
+    it("wires account completion and editing diagnostics middleware together", async () => {
+      const client = new HLedgerLanguageClient(binaryPath);
+      await client.start();
+
+      const internal = client.getClient() as unknown as {
+        clientOptions: LanguageClientOptions;
+      };
+
+      expect(internal.clientOptions.middleware).toMatchObject({
+        provideCompletionItem: expect.any(Function),
+        didChange: expect.any(Function),
+        didSave: expect.any(Function),
+      });
 
       client.dispose();
     });

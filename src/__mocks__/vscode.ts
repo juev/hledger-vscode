@@ -722,6 +722,7 @@ export const workspace = {
   }),
   onDidOpenTextDocument: vi.fn(() => ({ dispose: vi.fn() })),
   onDidSaveTextDocument: vi.fn(() => ({ dispose: vi.fn() })),
+  onDidCloseTextDocument: vi.fn(() => ({ dispose: vi.fn() })),
   onDidChangeConfiguration: vi.fn(() => ({ dispose: vi.fn() })),
   workspaceFolders: [
     {
@@ -864,6 +865,7 @@ export const window = {
   },
   onDidChangeActiveTextEditor: vi.fn(() => ({ dispose: vi.fn() })),
   onDidChangeTextEditorSelection: vi.fn(() => ({ dispose: vi.fn() })),
+  onDidChangeWindowState: vi.fn(() => ({ dispose: vi.fn() })),
   withProgress: vi.fn((options, task) =>
     task(
       { report: vi.fn() },
