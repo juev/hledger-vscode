@@ -1,5 +1,14 @@
 # Change Log
 
+## [0.5.66] - 2026-12-09
+
+### Other
+- chore(deps-dev): bump eslint from 10.15.0 to 10.16.0 (#384)
+- chore(deps-dev): bump vscode-textmate from 9.3.2 to 9.4.1 (#383)
+- chore(deps-dev): bump @types/node from 26.6.6 to 26.6.11 (#381)
+- chore(deps): bump undici from 8.14.0 to 8.14.1 (#382)
+
+
 ## [0.5.65] - 2026-12-02
 
 ### Added
