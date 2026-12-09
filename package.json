@@ -837,7 +837,7 @@
     "vitest": "^5.1.2",
     "vscode-languageserver-protocol": "3.18.7",
     "vscode-oniguruma": "^2.0.1",
-    "vscode-textmate": "^9.3.2"
+    "vscode-textmate": "^9.4.1"
   },
   "license": "MIT",
   "repository": {
