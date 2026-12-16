@@ -1,5 +1,18 @@
 # Change Log
 
+## [0.5.67] - 2026-12-16
+
+### Fixed
+- fix(deps): deduplicate ESLint's minimatch dependency
+
+### Other
+- chore(deps): bump semver from 7.8.5 to 7.8.6 (#392)
+- chore(deps-dev): bump @types/node from 26.6.11 to 26.6.12 (#391)
+- chore(deps-dev): bump rimraf from 6.1.4 to 6.1.5 (#390)
+- chore(deps-dev): bump eslint from 10.16.0 to 10.17.0 (#389)
+- chore(deps-dev): bump @typescript-eslint/eslint-plugin (#387)
+
+
 ## [0.5.66] - 2026-12-09
 
 ### Other
