@@ -1,5 +1,17 @@
 # Change Log
 
+## [0.5.69] - 2026-12-23
+
+### Changed
+- refactor(lsp): use optional chaining for client state (#397)
+
+### Fixed
+- fix(deps): update parse5 used by vsce (#398)
+
+### Other
+- chore(deps-dev): bump @typescript-eslint/eslint-plugin (#395)
+
+
 ## [0.5.68] - 2026-12-23
 
 ### Other
