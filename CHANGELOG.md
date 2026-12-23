@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.5.68] - 2026-12-23
+
+### Other
+- chore(deps-dev): bump ovsx from 1.4.0 to 1.5.0 (#393)
+- chore(deps-dev): bump js-yaml from 5.5.0 to 5.6.1 (#394)
+
+
 ## [0.5.67] - 2026-12-16
 
 ### Fixed
