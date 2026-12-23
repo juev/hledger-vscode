@@ -144,9 +144,7 @@ export class LSPManager implements vscode.Disposable {
     progress?: vscode.Progress<{ message?: string; increment?: number }>
   ): Promise<void> {
     const previousStatus = this.status;
-    const wasRunning =
-      this.client !== null &&
-      this.client.getState() === LanguageClientState.Running;
+    const wasRunning = this.client?.getState() === LanguageClientState.Running;
     let stoppedForInstall = false;
     let installCompleted = false;
 
@@ -229,7 +227,7 @@ export class LSPManager implements vscode.Disposable {
 
   async start(): Promise<void> {
     return this.queueLifecycle(async () => {
-      if (this.client !== null && this.client.getState() === LanguageClientState.Running) {
+      if (this.client?.getState() === LanguageClientState.Running) {
         return;
       }
 
