@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.5.70] - 2026-12-30
+
+### Other
+- chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#402)
+- chore(deps-dev): bump @typescript-eslint/eslint-plugin (#400)
+
+
 ## [0.5.69] - 2026-12-23
 
 ### Changed
